@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤖 AI 学习知识库</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.8; 
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container { max-width: 900px; margin: 0 auto; }
+        h1 { 
+            color: #fff; 
+            text-align: center; 
+            padding: 30px 0;
+            font-size: 2.2em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        h1::before { content: "🤖 "; }
+        .card { 
+            background: #fff; 
+            border-radius: 16px; 
+            padding: 25px; 
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+        .card:hover { transform: translateY(-3px); }
+        .card h2 { 
+            color: #1a1a2e; 
+            border-bottom: 3px solid #4facfe;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+        }
+        .card h3 { 
+            color: #2d3436; 
+            margin: 20px 0 15px;
+            font-size: 1.1em;
+        }
+        .card p { color: #555; margin-bottom: 15px; }
+        .card ul, .card ol { margin-left: 20px; margin-bottom: 15px; color: #555; }
+        .card li { margin-bottom: 8px; }
+        code { 
+            background: #f5f6fa; 
+            padding: 2px 8px; 
+            border-radius: 4px; 
+            font-family: "Fira Code", Consolas, monospace;
+            color: #e84393;
+        }
+        pre { 
+            background: #2d3436; 
+            color: #dfe6e9;
+            padding: 15px; 
+            border-radius: 8px; 
+            overflow-x: auto;
+            margin: 15px 0;
+            font-size: 0.9em;
+        }
+        pre code { background: none; color: inherit; padding: 0; }
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin: 15px 0;
+        }
+        th, td { 
+            padding: 12px; 
+            text-align: left; 
+            border-bottom: 1px solid #eee;
+        }
+        th { background: #f5f6fa; color: #2d3436; font-weight: 600; }
+        tr:hover { background: #fafafa; }
+        .tag {
+            display: inline-block;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+        .feature-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .feature-item .icon { font-size: 2em; display: block; margin-bottom: 8px; }
+        .feature-item .label { font-size: 0.9em; }
+        .toc {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+        .toc h3 { margin-top: 0; color: #2d3436; }
+        .toc a {
+            display: block;
+            color: #1a1a2e;
+            text-decoration: none;
+            padding: 8px 0;
+            border-bottom: 1px dashed rgba(0,0,0,0.1);
+            transition: padding-left 0.2s;
+        }
+        .toc a:hover { padding-left: 10px; color: #4facfe; }
+        .toc a:last-child { border-bottom: none; }
+        .section-nav {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #fff;
+            padding: 15px 10px;
+            border-radius: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+        .section-nav a {
+            display: block;
+            color: #555;
+            text-decoration: none;
+            padding: 5px 10px;
+            font-size: 0.85em;
+            transition: all 0.2s;
+        }
+        .section-nav a:hover { color: #4facfe; }
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #4facfe;
+            color: #fff;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 50px;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(79, 172, 254, 0.4);
+            transition: transform 0.3s;
+        }
+        .back-to-top:hover { transform: scale(1.1); }
+        .resource-link {
+            display: flex;
+            align-items: center;
+            background: #f8f9fa;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            text-decoration: none;
+            color: #2d3436;
+            transition: all 0.2s;
+        }
+        .resource-link:hover { background: #e9ecef; transform: x; }
+        .resource-link .icon { margin-right: 10px; font-size: 1.2em; }
+        footer {
+            text-align: center;
+            color: #aaa;
+            padding: 30px 0;
+            font-size: 0.9em;
+        }
+        @media (max-width: 768px) {
+            .section-nav { display: none; }
+            body { padding: 15px; }
+            h1 { font-size: 1.6em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>AI 学习知识库</h1>
+        
+        <div class="toc">
+            <h3>📚 目录</h3>
+            <a href="#ai-agent">🤖 AI Agent（智能代理）</a>
+            <a href="#mcp">🔌 MCP（模型上下文协议）</a>
+            <a href="#skill">⚙️ Skill（技能系统）</a>
+            <a href="#openclaw">🦞 OpenClaw 框架</a>
+            <a href="#resources">🛠️ 相关工具与资源</a>
+        </div>
+
+        <div class="card" id="ai-agent">
+            <h2>🤖 AI Agent（智能代理）</h2>
+            
+            <h3>什么是 AI Agent？</h3>
+            <p>AI Agent 是能够自主理解、规划、执行任务的智能系统。它不仅能回答问题，还能完成复杂的多步骤操作。</p>
+            
+            <h3>核心能力</h3>
+            <div class="feature-grid">
+                <div class="feature-item"><span class="icon">🔍</span><span class="label">感知环境</span></div>
+                <div class="feature-item"><span class="icon">🧠</span><span class="label">推理规划</span></div>
+                <div class="feature-item"><span class="icon">🎯</span><span class="label">自主执行</span></div>
+                <div class="feature-item"><span class="icon">🔄</span><span class="label">反思迭代</span></div>
+            </div>
+            
+            <h3>Agent 架构</h3>
+            <pre>User Input → Planning Module → Tool Execution → Memory System → Output/Action</pre>
+            
+            <h3>主流 Agent 框架</h3>
+            <table>
+                <tr><th>框架</th><th>特点</th><th>语言</th></tr>
+                <tr><td>LangChain</td><td>丰富生态，LCEL表达式</td><td>Python/JS</td></tr>
+                <tr><td>LangGraph</td><td>有状态工作流</td><td>Python</td></tr>
+                <tr><td>AutoGen</td><td>多Agent协作</td><td>Python</td></tr>
+                <tr><td>CrewAI</td><td>角色扮演Agent</td><td>Python</td></tr>
+                <tr><td>OpenClaw</td><td>开源AI Agent平台</td><td>Node.js</td></tr>
+            </table>
+            
+            <h3>Agent 类型</h3>
+            <ul>
+                <li><span class="tag">🤖 单一Agent</span> 独立完成任务的Agent</li>
+                <li><span class="tag">👥 Multi-Agent</span> 多个Agent协作</li>
+                <li><span class="tag">🔄 ReAct Agent</span> 推理+行动结合</li>
+                <li><span class="tag">📝 Code Agent</span> 编程专用Agent</li>
+                <li><span class="tag">🔍 Research Agent</span> 研究搜索Agent</li>
+            </ul>
+        </div>
+
+        <div class="card" id="mcp">
+            <h2>🔌 MCP（模型上下文协议）</h2>
+            
+            <h3>什么是 MCP？</h3>
+            <p>MCP (Model Context Protocol) 是 Anthropic 提出的开放协议，旨在标准化 AI 模型与外部工具、数据源的连接方式。</p>
+            
+            <h3>核心概念</h3>
+            <pre>Host (AI模型) ◄────► MCP Server ◄────► Tool (工具)</pre>
+            
+            <h3>MCP 组成</h3>
+            <ul>
+                <li><span class="tag">🔌 MCP Server</span> 提供工具和资源的服务器</li>
+                <li><span class="tag">🔧 Tools</span> 可执行的函数操作</li>
+                <li><span class="tag">📦 Resources</span> 可读取的数据资源</li>
+                <li><span class="tag">💬 Prompts</span> 预定义的提示模板</li>
+            </ul>
+            
+            <h3>优势</h3>
+            <ul>
+                <li><strong>🔓 开放标准</strong> - 厂商中立，社区驱动</li>
+                <li><strong>🔗 互联互通</strong> - 一次开发，处处运行</li>
+                <li><strong>🛡️ 安全可控</strong> - 权限清晰，审计友好</li>
+                <li><strong>📈 可扩展</strong> - 轻松添加新工具</li>
+            </ul>
+            
+            <h3>与 Tool Calling 的区别</h3>
+            <table>
+                <tr><th>特性</th><th>Tool Calling</th><th>MCP</th></tr>
+                <tr><td>标准化</td><td>厂商私有</td><td>开放协议</td></tr>
+                <tr><td>生态</td><td>封闭</td><td>开放</td></tr>
+                <tr><td>复杂度</td><td>简单</td><td>更规范</td></tr>
+                <tr><td>适用场景</td><td>单厂商</td><td>跨系统</td></tr>
+            </table>
+        </div>
+
+        <div class="card" id="skill">
+            <h2>⚙️ Skill（技能系统）</h2>
+            
+            <h3>什么是 Skill？</h3>
+            <p>Skill（技能）是一组预定义的指令、工具和资源的封装，让 AI 能够执行特定领域或场景的任务。</p>
+            
+            <h3>Skill 结构</h3>
+            <pre>my-skill/
+├── SKILL.md          # 技能定义文件（必需）
+├── scripts/          # 辅助脚本
+├── assets/           # 静态资源
+└── config.json       # 配置文件</pre>
+            
+            <h3>SKILL.md 核心字段</h3>
+            <pre>name: 技能名称
+description: 技能描述
+location: 技能路径
+tools:
+  - tool1
+  - tool2
+capabilities:
+  - capability1
+triggers:
+  - 触发关键词</pre>
+            
+            <h3>Skill 设计原则</h3>
+            <ol>
+                <li><strong>🎯 单一职责</strong> - 一个Skill专注一件事</li>
+                <li><strong>🔄 可复用</strong> - 通用设计，避免硬编码</li>
+                <li><strong>📝 自描述</strong> - SKILL.md清晰完整</li>
+                <li><strong>🧪 可测试</strong> - 有明确的验证方式</li>
+            </ol>
+            
+            <h3>Skill 与 Tool 的关系</h3>
+            <table>
+                <tr><th>Tool (工具)</th><th>Skill (技能)</th></tr>
+                <tr><td>具体操作</td><td>能力封装</td></tr>
+                <tr><td>低层次</td><td>高层次</td></tr>
+                <tr><td>单一功能</td><td>复杂场景</td></tr>
+            </table>
+        </div>
+
+        <div class="card" id="openclaw">
+            <h2>🦞 OpenClaw 框架</h2>
+            
+            <h3>什么是 OpenClaw？</h3>
+            <p>OpenClaw 是一个开源的 AI Agent 平台，支持多种通讯渠道（QQ、Telegram、Discord等），提供 MCP、Skill、记忆系统等能力。</p>
+            
+            <h3>核心特性</h3>
+            <div class="feature-grid">
+                <div class="feature-item"><span class="icon">🌐</span><span class="label">多渠道接入</span></div>
+                <div class="feature-item"><span class="icon">🧠</span><span class="label">记忆系统</span></div>
+                <div class="feature-item"><span class="icon">🔌</span><span class="label">MCP 支持</span></div>
+                <div class="feature-item"><span class="icon">⚙️</span><span class="label">Skill 系统</span></div>
+                <div class="feature-item"><span class="icon">🔔</span><span class="label">定时任务</span></div>
+                <div class="feature-item"><span class="icon">💬</span><span class="label">对话管理</span></div>
+            </div>
+            
+            <h3>核心概念</h3>
+            <h4>1. Session（会话）</h4>
+            <p>每个对话创建一个独立会话，会话包含完整上下文，支持子会话（sub-agent）</p>
+            
+            <h4>2. Memory（记忆）</h4>
+            <ul>
+                <li><strong>工作记忆</strong> - 当前会话上下文</li>
+                <li><strong>短期记忆</strong> - <code>memory/YYYY-MM-DD.md</code> 日常记录</li>
+                <li><strong>长期记忆</strong> - <code>MEMORY.md</code> 重要信息汇总</li>
+            </ul>
+            
+            <h4>3. Skill（技能）</h4>
+            <p>可安装的扩展包，通过 <code>SKILL.md</code> 定义，放在 <code>~/.openclaw/skills/</code> 或工作区</p>
+            
+            <h4>4. Cron（定时任务）</h4>
+            <p>支持一次性提醒、周期性任务、Heartbeat 心跳检查</p>
+            
+            <h3>文件结构</h3>
+            <pre>~/.openclaw/
+├── config.yaml           # 主配置
+├── skills/               # 全局技能
+├── extensions/           # 渠道插件 (qqbot, telegram, discord)
+└── workspace/            # 工作区
+    ├── AGENTS.md
+    ├── SOUL.md
+    ├── USER.md
+    └── MEMORY.md</pre>
+            
+            <h3>常用命令</h3>
+            <pre># 启动服务
+openclaw gateway start
+
+# 查看状态
+openclaw status
+
+# 配置渠道
+openclaw configure --section qqbot</pre>
+        </div>
+
+        <div class="card" id="resources">
+            <h2>🛠️ 相关工具与资源</h2>
+            
+            <h3>🔧 开发工具</h3>
+            <table>
+                <tr><th>工具</th><th>用途</th></tr>
+                <tr><td>Node.js</td><td>运行环境</td></tr>
+                <tr><td>npm/yarn</td><td>包管理</td></tr>
+                <tr><td>TypeScript</td><td>开发语言</td></tr>
+                <tr><td>Docker</td><td>容器化</td></tr>
+            </table>
+            
+            <h3>📖 学习资源</h3>
+            <a href="https://docs.openclaw.ai" class="resource-link" target="_blank">
+                <span class="icon">📚</span>
+                <span>OpenClaw 文档</span>
+            </a>
+            <a href="https://modelcontextprotocol.io" class="resource-link" target="_blank">
+                <span class="icon">🔌</span>
+                <span>Anthropic MCP 规范</span>
+            </a>
+            <a href="https://python.langchain.com" class="resource-link" target="_blank">
+                <span class="icon">⛓️</span>
+                <span>LangChain 文档</span>
+            </a>
+            <a href="https://discord.com/invite/clawd" class="resource-link" target="_blank">
+                <span class="icon">💬</span>
+                <span>GitHub Community</span>
+            </a>
+        </div>
+
+        <footer>
+            <p>📝 最后更新：2025年</p>
+            <p>欢迎贡献！提交 PR 或 Issue 来完善这个知识库～</p>
+        </footer>
+    </div>
+
+    <a href="#" class="back-to-top">↑</a>
+</body>
+</html>
